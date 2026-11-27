@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VO Clinic — Studio Voice Over AI Modern (Gemini 3.8 Audio)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              900: '#4c1d95',
+            },
+            studio: {
+              950: '#090d16',
+              900: '#0f172a',
+              850: '#131d35',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* Glow Effects */
+    .glow-brand {
+      box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.35);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.35);
+    }
+    
+    /* Active Nav Tab */
+    .nav-tab.active {
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      border-color: #8b5cf6;
+    }
+  </style>
+</head>
+<body class="bg-studio-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP HEADER -->
+  <header class="border-b border-studio-800 bg-studio-900/80 backdrop-blur-md sticky top-0 z-40 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand & Badge -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <i data-lucide="mic" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">VO Clinic</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20">Gemini 3.8 Audio</span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium">Hyper-human Voice Over & Script Engineering</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Status & Key -->
+      <div class="flex items-center space-x-3">
+        <button id="btnOpenApiKeyModal" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 border-slate-700 bg-studio-850 hover:bg-studio-800 text-slate-300">
+          <span id="apiKeyDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="apiKeyStatusText">Set API Key</span>
+          <i data-lucide="key" class="w-3.5 h-3.5 text-slate-400 ml-1"></i>
+        </button>
+
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center text-xs text-slate-400 hover:text-brand-400 transition-colors" title="Dapatkan API key gratis dari Google AI Studio">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 mr-1"></i> Get Free Key
+        </a>
+
+        <!-- Traktir Kopi Header Button -->
+        <button id="btnOpenKopiModal" onclick="openKopiModal()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition-all shadow-sm shadow-amber-500/10 active:scale-95 cursor-pointer" title="Traktir Kopi Fajar Umarsandi">
+          <i data-lucide="coffee" class="w-4 h-4 text-amber-400"></i>
+          <span>Traktir Kopi</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SUB NAVIGATION TABS -->
+    <div class="border-t border-studio-800/80 bg-studio-950/40 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex space-x-1 sm:space-x-2 overflow-x-auto py-2 no-scrollbar">
+        <button data-tab="tab-studio" class="nav-tab active flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-studio-800">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span>Studio VO (Text to Audio)</span>
+        </button>
+        <button data-tab="tab-clinic" class="nav-tab flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-studio-800">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Script Humanizer</span>
+        </button>
+        <button data-tab="tab-dialog" class="nav-tab flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-studio-800">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Dialog Lab (2 Speakers)</span>
+        </button>
+        <button data-tab="tab-visual" class="nav-tab flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-studio-800">
+          <i data-lucide="image" class="w-4 h-4"></i>
+          <span>Visual to VO</span>
+        </button>
+        <button data-tab="tab-transcribe" class="nav-tab flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent transition-all whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-studio-800">
+          <i data-lucide="file-audio" class="w-4 h-4"></i>
+          <span>Audio to Text & Revamp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- ALERT: API Key Reminder (shown if no key) -->
+    <div id="noApiKeyBanner" class="hidden mb-6 p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 shrink-0"></i>
+        <div class="text-xs sm:text-sm">
+          <span class="font-bold">Google Gemini API Key belum terpasang.</span> Masukkan API key lu agar fitur TTS Gemini 3.8 Audio dan generator naskah bisa berjalan lancar.
+        </div>
+      </div>
+      <button onclick="openApiKeyModal()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shrink-0">
+        Pasang API Key Sekarang
+      </button>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 1: STUDIO VO (Text to Audio Gemini 3.8) -->
+    <!-- ======================================================== -->
+    <section id="tab-studio" class="tab-content block">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Text Input & Audio Directives -->
+        <div class="lg:col-span-7 flex flex-col space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-bold text-slate-200 flex items-center space-x-2">
+                <i data-lucide="file-text" class="w-4 h-4 text-brand-400"></i>
+                <span>Naskah Voice Over (VO Script)</span>
+              </label>
+              <div class="flex items-center space-x-2 text-xs">
+                <button type="button" id="btnInsertSampleVO" class="text-xs text-brand-400 hover:text-brand-300 transition-colors font-medium">
+                  + Contoh Humanis
+                </button>
+                <span class="text-slate-600">|</span>
+                <span id="studioCharCount" class="text-slate-400 font-mono text-[11px]">0 karakter</span>
+              </div>
+            </div>
+
+            <textarea id="studioTextInput" rows="7" placeholder="Tuliskan naskah voice over di sini... Tip: Gunakan '...' untuk jeda napas, '—' untuk perpindahan nada, dan kata KAPITAL untuk penekanan emosional." class="w-full bg-studio-950 border border-studio-700/80 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 leading-relaxed font-sans resize-y"></textarea>
+
+            <!-- Quick Audio Tag Toolbar -->
+            <div class="mt-3 flex flex-wrap items-center gap-1.5 pt-2 border-t border-studio-800 text-xs">
+              <span class="text-slate-500 text-[11px] font-medium mr-1 flex items-center">
+                <i data-lucide="wand-2" class="w-3 h-3 mr-1"></i> Quick Cues:
+              </span>
+              <button type="button" onclick="insertStudioCue('... ')" class="px-2 py-1 rounded bg-studio-800 hover:bg-studio-700 text-slate-300 font-mono text-[11px] transition-colors" title="Jeda napas natural 0.4 detik">... (Jeda Napas)</button>
+              <button type="button" onclick="insertStudioCue('— ')" class="px-2 py-1 rounded bg-studio-800 hover:bg-studio-700 text-slate-300 font-mono text-[11px] transition-colors" title="Pergantian ritme mendadak">— (Em Dash)</button>
+              <button type="button" onclick="insertStudioCue('[bisik] ')" class="px-2 py-1 rounded bg-studio-800 hover:bg-studio-700 text-brand-300 text-[11px] transition-colors">[bisik]</button>
+              <button type="button" onclick="insertStudioCue('[senyum] ')" class="px-2 py-1 rounded bg-studio-800 hover:bg-studio-700 text-brand-300 text-[11px] transition-colors">[senyum]</button>
+              <button type="button" onclick="insertStudioCue('[serius] ')" class="px-2 py-1 rounded bg-studio-800 hover:bg-studio-700 text-brand-300 text-[11px] transition-colors">[serius]</button>
+            </div>
+          </div>
+
+          <!-- Audio Director Tuning -->
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center">
+              <i data-lucide="sliders" class="w-3.5 h-3.5 mr-1.5 text-brand-400"></i> Directing & Tone Engine
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Voice Persona -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Pilihan Karakter Suara</label>
+                <select id="studioVoiceSelect" class="w-full bg-studio-950 border border-studio-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-brand-500">
+                  <optgroup label="Suara Pria (Male Characters)">
+                    <option value="Puck" selected>Puck — Ramah, Enerjik, Santai (Rekomendasi Utama)</option>
+                    <option value="Charon">Charon — Dalam, Berwibawa, Sinematik / Serius</option>
+                    <option value="Fenrir">Fenrir — Maskulin, Tegas, Karismatik</option>
+                    <option value="Enceladus">Enceladus — Santai, Hangat, Edukatif</option>
+                    <option value="Achernar">Achernar — Percaya Diri, Naratif</option>
+                    <option value="Algenib">Algenib — Ringan, Muda, Casual</option>
+                  </optgroup>
+                  <optgroup label="Suara Wanita (Female Characters)">
+                    <option value="Aoede">Aoede — Hangat, Lembut, Storytelling (Rekomendasi Utama)</option>
+                    <option value="Kore">Kore — Ceria, Ramah, Gen-Z / TikTok Friendly</option>
+                    <option value="Zephyr">Zephyr — Halus, Tenang, Meditatif / Bisnis</option>
+                    <option value="Despina">Despina — Elegan, Eksklusif, Luxury</option>
+                    <option value="Callirrhoe">Callirrhoe — Percakapan Natural, Empatik</option>
+                    <option value="Leda">Leda — Formal, Jelas, Berita / Presentasi</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- Gaya / Mood Delivery -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Vibe / Emosi Pengucapan</label>
+                <select id="studioMoodSelect" class="w-full bg-studio-950 border border-studio-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-brand-500">
+                  <option value="conversational" selected>Percakapan Alami (Natural Casual Indonesian)</option>
+                  <option value="storyteller">Storytelling Hangat & Mengayun (Podcast Style)</option>
+                  <option value="energetic">Ceria & Antusias (TikTok / Iklan Reels)</option>
+                  <option value="cinematic">Sinematik & Berat (Trailer / Narasi Megah)</option>
+                  <option value="whisper">Setengah Berbisik & Intim (ASMR / Deep Talk)</option>
+                  <option value="authoritative">Profesional & Berwibawa (Dokumenter / Korporat)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sliders: Speed & Pitch -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Tempo Bicara (Speed)</span>
+                  <span id="speedValText" class="font-mono text-brand-400">Normal (1.0x)</span>
+                </div>
+                <input type="range" id="studioSpeedRange" min="70" max="130" value="100" class="w-full accent-brand-500 h-1.5 bg-studio-800 rounded-lg cursor-pointer">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Nada Suara (Pitch)</span>
+                  <span id="pitchValText" class="font-mono text-brand-400">Natural (0st)</span>
+                </div>
+                <input type="range" id="studioPitchRange" min="-5" max="5" value="0" class="w-full accent-brand-500 h-1.5 bg-studio-800 rounded-lg cursor-pointer">
+              </div>
+            </div>
+
+            <button type="button" id="btnGenerateStudioAudio" class="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center justify-center space-x-2 transition-all transform active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>Render Voice Over (Gemini 3.8 Audio)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Studio Output & Monitor -->
+        <div class="lg:col-span-5 flex flex-col space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl flex flex-col h-full min-h-[380px]">
+            <div class="flex items-center justify-between pb-3 border-b border-studio-800">
+              <h3 class="text-sm font-bold text-slate-200 flex items-center">
+                <i data-lucide="headphones" class="w-4 h-4 mr-2 text-emerald-400"></i> Audio Monitor & Master Output
+              </h3>
+              <span id="studioAudioStatusBadge" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Idle</span>
+            </div>
+
+            <!-- Live Canvas Waveform -->
+            <div class="my-4 p-3 bg-studio-950 rounded-xl border border-studio-800/80 flex flex-col items-center justify-center relative overflow-hidden h-36">
+              <canvas id="waveformCanvas" class="w-full h-full"></canvas>
+              
+              <!-- Placeholder when idle -->
+              <div id="waveformPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 pointer-events-none">
+                <i data-lucide="radio" class="w-8 h-8 stroke-1 text-slate-600 mb-1.5 animate-pulse"></i>
+                <p class="text-xs">Render audio untuk melihat visualisasi waveform</p>
+              </div>
+
+              <!-- Loading Spinner Overlay -->
+              <div id="studioLoadingOverlay" class="hidden absolute inset-0 bg-studio-950/85 backdrop-blur-sm flex flex-col items-center justify-center text-brand-400 z-10">
+                <div class="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+                <span class="text-xs font-semibold animate-pulse">Rendering audio dengan Gemini 3.8...</span>
+              </div>
+            </div>
+
+            <!-- Native Audio Player -->
+            <div class="space-y-3">
+              <audio id="studioAudioPlayer" controls class="w-full rounded-lg bg-studio-950 focus:outline-none"></audio>
+              
+              <div class="flex items-center space-x-2 pt-2">
+                <a id="btnDownloadStudioWav" href="#" download="vo-clinic-master.wav" class="flex-1 py-2.5 px-3 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-200 font-semibold text-xs flex items-center justify-center space-x-1.5 transition-colors border border-studio-700 pointer-events-none opacity-50">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Download Master WAV</span>
+                </a>
+                <button type="button" id="btnShareAudioPreview" onclick="copyStudioScript()" class="py-2.5 px-3 rounded-xl bg-studio-850 hover:bg-studio-800 text-slate-300 text-xs font-medium border border-studio-700 transition-colors flex items-center space-x-1" title="Salin Naskah">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Salin Naskah</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Audio Master Specs Box -->
+            <div class="mt-auto pt-4 border-t border-studio-800/80 text-[11px] text-slate-400 space-y-1 font-mono">
+              <div class="flex justify-between">
+                <span>Format:</span>
+                <span class="text-slate-300">WAV PCM 24.000 Hz, 16-bit Mono</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Engine:</span>
+                <span class="text-slate-300">Google Gemini 3.8 Flash Audio</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Latency:</span>
+                <span id="studioLatencyText" class="text-emerald-400">—</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 2: SCRIPT CLINIC (Humanizer) -->
+    <!-- ======================================================== -->
+    <section id="tab-clinic" class="tab-content hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Input: Raw Text / Topic -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-bold text-slate-200 flex items-center space-x-2">
+                <i data-lucide="stethoscope" class="w-4 h-4 text-brand-400"></i>
+                <span>Teks Mentah / Ide Produk / Konsep</span>
+              </label>
+              <button type="button" onclick="loadSampleRawClinicText()" class="text-xs text-brand-400 hover:text-brand-300 font-medium">
+                + Contoh Teks Kaku
+              </button>
+            </div>
+
+            <textarea id="clinicRawInput" rows="6" placeholder="Tempel teks iklan yang masih kaku, deskripsi produk dari brosur, atau poin-poin ide kasar kamu di sini..." class="w-full bg-studio-950 border border-studio-700/80 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 leading-relaxed font-sans resize-y"></textarea>
+
+            <!-- Humanizer Style Selector -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Gaya Bahasa (Tone of Voice)</label>
+                <select id="clinicToneSelect" class="w-full bg-studio-950 border border-studio-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-brand-500">
+                  <option value="tiktok_casual" selected>TikTok / Reels Kasual (Gen-Z & Milenial, Relatable)</option>
+                  <option value="storyteller">Storytelling Emosional (Mengayun, Hangat, Mengikat)</option>
+                  <option value="podcast">Podcast / Deep Talk (Reflektif, Intim, Seperti Ngobrol)</option>
+                  <option value="soft_selling">Soft-Selling Edukatif (Solutif, Tidak Hard-Sell)</option>
+                  <option value="cinematic">Sinematik & Teatrikal (Trailer, Dramatis, Menohok)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Durasi VO</label>
+                <select id="clinicDurationSelect" class="w-full bg-studio-950 border border-studio-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-brand-500">
+                  <option value="short" selected>Singkat (15-30 Detik / ~40-60 Kata)</option>
+                  <option value="medium">Sedang (45-60 Detik / ~100-140 Kata)</option>
+                  <option value="punchy">Ultra Punchy Hook (7-10 Detik)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" id="btnHumanizeScript" class="w-full mt-4 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center space-x-2 transition-all">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Humanize Naskah Sekarang</span>
+            </button>
+          </div>
+
+          <!-- Guide Card -->
+          <div class="bg-studio-900/60 border border-studio-800/80 rounded-2xl p-4 text-xs text-slate-400 space-y-2">
+            <div class="font-bold text-slate-300 flex items-center">
+              <i data-lucide="info" class="w-3.5 h-3.5 mr-1.5 text-brand-400"></i> Cara AI Script Humanizer Bekerja:
+            </div>
+            <p>1. Menghapus jargon korporat yang kaku dan menggantinya dengan bahasa lisan yang biasa dipakai orang asli mengobrol.</p>
+            <p>2. Menambahkan <strong>Audio Directives</strong> seperti titik jeda (<code class="text-brand-300 font-mono">...</code>), pemutus ritme (<code class="text-brand-300 font-mono">—</code>), serta penekanan kata bermakna.</p>
+          </div>
+        </div>
+
+        <!-- Output: Humanized Script Ready for VO -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl flex flex-col h-full">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-bold text-emerald-400 flex items-center space-x-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Naskah VO Humanis (ElevenLabs & Gemini Ready)</span>
+              </label>
+              <div class="flex items-center space-x-2">
+                <button type="button" onclick="copyClinicResult()" class="text-xs text-slate-300 hover:text-white flex items-center space-x-1 px-2.5 py-1 rounded bg-studio-800 hover:bg-studio-700 transition-colors">
+                  <i data-lucide="copy" class="w-3 h-3"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <textarea id="clinicResultOutput" rows="9" readonly placeholder="Naskah humanis akan muncul di sini lengkap dengan panduan tanda jeda baca..." class="w-full bg-studio-950 border border-studio-700/80 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-600 leading-relaxed font-sans resize-y focus:outline-none"></textarea>
+
+            <!-- Actions: Send to Studio -->
+            <div class="mt-4 pt-3 border-t border-studio-800 flex items-center justify-between gap-3">
+              <button type="button" id="btnSendClinicToStudio" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-lg shadow-brand-500/20">
+                <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+                <span>Kirim Naskah Ini ke Studio VO & Render Suara</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 3: DIALOG LAB (2 Speakers) -->
+    <!-- ======================================================== -->
+    <section id="tab-dialog" class="tab-content hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        
+        <!-- Top Dialog Controls -->
+        <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-studio-800">
+            <div>
+              <h2 class="text-base font-bold text-slate-100 flex items-center">
+                <i data-lucide="users" class="w-5 h-5 mr-2 text-brand-400"></i> Dialog Lab: 2 Speakers Voice Over
+              </h2>
+              <p class="text-xs text-slate-400">Buat percakapan dua orang natural dan render langsung menjadi satu audio utuh.</p>
+            </div>
+            
+            <button type="button" onclick="generateRandomDialogIdea()" class="px-3.5 py-1.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-brand-300 text-xs font-semibold border border-studio-700 flex items-center space-x-1.5 transition-colors self-start sm:self-auto">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+              <span>Buat Ide Dialog Otomatis</span>
+            </button>
+          </div>
+
+          <!-- Speakers Config -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Speaker 1 -->
+            <div class="p-3.5 rounded-xl bg-studio-950 border border-brand-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-brand-400 flex items-center">
+                  <span class="w-2 h-2 rounded-full bg-brand-400 mr-1.5"></span> Speaker A
+                </span>
+                <input type="text" id="speakerAName" value="Rian" class="w-24 text-right text-xs bg-transparent border-b border-studio-700 text-slate-200 focus:outline-none focus:border-brand-500 font-semibold">
+              </div>
+              <select id="speakerAVoice" class="w-full bg-studio-900 border border-studio-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none">
+                <option value="Puck" selected>Puck (Pria - Kasual & Enerjik)</option>
+                <option value="Charon">Charon (Pria - Berat & Serius)</option>
+                <option value="Enceladus">Enceladus (Pria - Hangat & Dewasa)</option>
+              </select>
+            </div>
+
+            <!-- Speaker 2 -->
+            <div class="p-3.5 rounded-xl bg-studio-950 border border-emerald-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-400 flex items-center">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5"></span> Speaker B
+                </span>
+                <input type="text" id="speakerBName" value="Dinda" class="w-24 text-right text-xs bg-transparent border-b border-studio-700 text-slate-200 focus:outline-none focus:border-emerald-500 font-semibold">
+              </div>
+              <select id="speakerBVoice" class="w-full bg-studio-900 border border-studio-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none">
+                <option value="Aoede" selected>Aoede (Wanita - Hangat & Storytelling)</option>
+                <option value="Kore">Kore (Wanita - Ceria & Gen-Z)</option>
+                <option value="Zephyr">Zephyr (Wanita - Lembut & Tenang)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dialog Lines List -->
+        <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Daftar Baris Percakapan</h3>
+            <button type="button" onclick="addDialogLineItem()" class="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center space-x-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Tambah Baris Percakapan</span>
+            </button>
+          </div>
+
+          <div id="dialogLinesContainer" class="space-y-3">
+            <!-- Dynamic rows will be rendered here -->
+          </div>
+
+          <!-- Dialog Render Button -->
+          <div class="pt-4 border-t border-studio-800 flex flex-col sm:flex-row gap-3">
+            <button type="button" id="btnRenderFullDialog" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-500 hover:to-emerald-500 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-lg transition-all">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>Render & Gabungkan Seluruh Dialog Jadi 1 Audio</span>
+            </button>
+          </div>
+
+          <!-- Merged Dialog Player -->
+          <div id="dialogPlayerBox" class="hidden mt-4 p-4 rounded-xl bg-studio-950 border border-studio-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-400 flex items-center">
+                <i data-lucide="check-circle" class="w-4 h-4 mr-1.5"></i> Audio Dialog Berhasil Dirender!
+              </span>
+              <a id="dialogDownloadLink" href="#" download="vo-clinic-dialog.wav" class="text-xs text-brand-400 hover:underline font-semibold flex items-center">
+                <i data-lucide="download" class="w-3.5 h-3.5 mr-1"></i> Download Dialog WAV
+              </a>
+            </div>
+            <audio id="dialogMasterAudio" controls class="w-full"></audio>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 4: VISUAL TO VO -->
+    <!-- ======================================================== -->
+    <section id="tab-visual" class="tab-content hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Upload & Preview -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <h2 class="text-sm font-bold text-slate-100 flex items-center">
+              <i data-lucide="image" class="w-4 h-4 mr-2 text-brand-400"></i> Unggah Gambar Produk / Scene
+            </h2>
+            <p class="text-xs text-slate-400">AI Gemini 3.8 Vision akan membedah visual, USP produk, dan langsung menulis naskah voice over iklan yang cocok.</p>
+
+            <div id="visualDropZone" class="border-2 border-dashed border-studio-700 hover:border-brand-500/60 rounded-xl p-6 text-center cursor-pointer transition-colors bg-studio-950/50 flex flex-col items-center justify-center min-h-[220px]">
+              <input type="file" id="visualFileInput" accept="image/*" class="hidden">
+              <div id="visualEmptyState" class="space-y-2">
+                <div class="w-12 h-12 rounded-full bg-studio-800 flex items-center justify-center mx-auto text-slate-400">
+                  <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                </div>
+                <div class="text-xs text-slate-300 font-semibold">Klik atau seret file gambar ke sini</div>
+                <div class="text-[11px] text-slate-500">Mendukung JPG, PNG, WEBP (Maksimal 10MB)</div>
+              </div>
+
+              <div id="visualPreviewState" class="hidden w-full flex flex-col items-center">
+                <img id="visualPreviewImg" src="" alt="Uploaded Preview" class="max-h-56 rounded-lg object-contain border border-studio-700 shadow-md mb-2">
+                <button type="button" onclick="resetVisualUpload(event)" class="text-[11px] text-rose-400 hover:underline font-semibold flex items-center">
+                  <i data-lucide="trash-2" class="w-3 h-3 mr-1"></i> Ganti Gambar
+                </button>
+              </div>
+            </div>
+
+            <button type="button" id="btnAnalyzeVisual" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-lg disabled:opacity-50">
+              <i data-lucide="scan" class="w-4 h-4"></i>
+              <span>Analisis Visual & Buat Naskah Iklan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Generated Script from Image -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl flex flex-col h-full">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-bold text-slate-200 flex items-center space-x-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+                <span>Hasil Script VO Berdasarkan Visual</span>
+              </label>
+              <button type="button" onclick="copyVisualScript()" class="text-xs text-slate-300 hover:text-white px-2.5 py-1 rounded bg-studio-800 hover:bg-studio-700">
+                Copy
+              </button>
+            </div>
+
+            <textarea id="visualGeneratedScript" rows="8" placeholder="Script hasil analisis visual akan muncul di sini..." class="w-full bg-studio-950 border border-studio-700/80 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-600 leading-relaxed font-sans resize-y focus:outline-none"></textarea>
+
+            <button type="button" id="btnSendVisualToStudio" class="mt-4 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all">
+              <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+              <span>Kirim ke Studio VO & Langsung Rekam Suara</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- TAB 5: AUDIO TO TEXT & REVAMP -->
+    <!-- ======================================================== -->
+    <section id="tab-transcribe" class="tab-content hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Upload Audio -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <h2 class="text-sm font-bold text-slate-100 flex items-center">
+              <i data-lucide="file-audio" class="w-4 h-4 mr-2 text-brand-400"></i> Unggah Rekaman Audio / Voice Note
+            </h2>
+            <p class="text-xs text-slate-400">Unggah rekaman mentah, draft podcast, atau voice note. AI akan mentranskripsikannya ke teks dengan cepat.</p>
+
+            <div id="audioDropZone" class="border-2 border-dashed border-studio-700 hover:border-brand-500/60 rounded-xl p-6 text-center cursor-pointer transition-colors bg-studio-950/50 flex flex-col items-center justify-center min-h-[180px]">
+              <input type="file" id="transcribeAudioInput" accept="audio/*" class="hidden">
+              <div id="audioEmptyState" class="space-y-2">
+                <div class="w-12 h-12 rounded-full bg-studio-800 flex items-center justify-center mx-auto text-slate-400">
+                  <i data-lucide="music" class="w-6 h-6"></i>
+                </div>
+                <div class="text-xs text-slate-300 font-semibold">Klik atau seret file audio (MP3, WAV, M4A)</div>
+                <div class="text-[11px] text-slate-500">Maksimal file audio 20MB</div>
+              </div>
+
+              <div id="audioFileInfoState" class="hidden w-full flex flex-col items-center">
+                <div class="text-xs font-bold text-brand-300 mb-1" id="audioSelectedFileName">file-audio.mp3</div>
+                <button type="button" onclick="resetAudioUpload(event)" class="text-[11px] text-rose-400 hover:underline font-semibold flex items-center">
+                  <i data-lucide="trash-2" class="w-3 h-3 mr-1"></i> Ganti Audio
+                </button>
+              </div>
+            </div>
+
+            <button type="button" id="btnTranscribeAudio" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all shadow-lg disabled:opacity-50">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>Transkripsikan Suara ke Teks</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Transcript & Humanize Option -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-studio-900 border border-studio-800 rounded-2xl p-5 shadow-xl flex flex-col h-full">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-bold text-slate-200 flex items-center space-x-2">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+                <span>Hasil Transkripsi Teks</span>
+              </label>
+              <button type="button" onclick="copyTranscriptResult()" class="text-xs text-slate-300 hover:text-white px-2.5 py-1 rounded bg-studio-800 hover:bg-studio-700">
+                Copy
+              </button>
+            </div>
+
+            <textarea id="transcriptionResultArea" rows="8" placeholder="Hasil transkripsi teks dari audio akan tampil di sini..." class="w-full bg-studio-950 border border-studio-700/80 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-600 leading-relaxed font-sans resize-y focus:outline-none"></textarea>
+
+            <button type="button" id="btnSendTranscriptToClinic" class="mt-4 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all">
+              <i data-lucide="stethoscope" class="w-4 h-4"></i>
+              <span>Humanize & Poles Naskah Transkrip Ini</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: API KEY SETTINGS -->
+  <!-- ======================================================== -->
+  <div id="apiKeyModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-studio-900 border border-studio-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-100 flex items-center">
+          <i data-lucide="key" class="w-4 h-4 mr-2 text-brand-400"></i> Pengaturan Gemini API Key
+        </h3>
+        <button type="button" onclick="closeApiKeyModal()" class="text-slate-400 hover:text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        API key disimpan secara aman hanya di <code class="text-brand-300 font-mono">localStorage</code> browser lu. Tidak pernah dikirimkan ke server perantara pihak ketiga mana pun.
+      </p>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Google Gemini API Key</label>
+        <input type="password" id="inputApiKey" placeholder="AIzaSy..." class="w-full bg-studio-950 border border-studio-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder-slate-600 font-mono focus:outline-none focus:border-brand-500">
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Model Gemini</label>
+        <select id="selectGeminiModel" class="w-full bg-studio-950 border border-studio-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-brand-500">
+          <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Rekomendasi Terbaru Google)</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        </select>
+      </div>
+
+      <div class="pt-2 flex items-center justify-between text-xs text-slate-400">
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-400 hover:underline flex items-center">
+          Belum punya key? Dapatkan gratis di sini <i data-lucide="external-link" class="w-3 h-3 ml-1"></i>
+        </a>
+      </div>
+
+      <div class="flex space-x-2 pt-2">
+        <button type="button" onclick="saveApiKey()" class="flex-1 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs transition-colors">
+          Simpan API Key
+        </button>
+        <button type="button" onclick="closeApiKeyModal()" class="py-2.5 px-4 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-300 text-xs transition-colors">
+          Batal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 flex items-center space-x-2 px-4 py-3 rounded-xl bg-studio-900 border border-studio-700 text-xs shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300">
+    <i id="toastIcon" data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMessage" class="text-slate-200 font-medium">Pesan notifikasi</span>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT APP LOGIC -->
+  <!-- ======================================================== -->
+  <script>
+    // --- Global State ---
+    let GEMINI_API_KEY = localStorage.getItem('VO_CLINIC_GEMINI_KEY') || '';
+    let GEMINI_MODEL = localStorage.getItem('VO_CLINIC_GEMINI_MODEL') || 'gemini-3.8-flash';
+    let audioContext = null;
+    let analyserNode = null;
+    let visualBase64 = null;
+    let visualMimeType = null;
+    let transcribeAudioBase64 = null;
+    let transcribeAudioMimeType = null;
+
+    // --- Audio Cues insertion ---
+    function insertStudioCue(text) {
+      const area = document.getElementById('studioTextInput');
+      const start = area.selectionStart;
+      const end = area.selectionEnd;
+      const val = area.value;
+      area.value = val.substring(0, start) + text + val.substring(end);
+      area.selectionStart = area.selectionEnd = start + text.length;
+      area.focus();
+      updateStudioCharCount();
+    }
+
+    function updateStudioCharCount() {
+      const count = document.getElementById('studioTextInput').value.length;
+      document.getElementById('studioCharCount').textContent = `${count} karakter`;
+    }
+
+    // --- Toast helper ---
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMessage');
+      const icon = document.getElementById('toastIcon');
+      
+      msg.textContent = message;
+      if (isSuccess) {
+        icon.setAttribute('data-lucide', 'check-circle');
+        icon.className = 'w-4 h-4 text-emerald-400';
+      } else {
+        icon.setAttribute('data-lucide', 'alert-circle');
+        icon.className = 'w-4 h-4 text-rose-400';
+      }
+      lucide.createIcons();
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    // --- API Key Modal & State ---
+    function checkApiKeyUI() {
+      const dot = document.getElementById('apiKeyDot');
+      const text = document.getElementById('apiKeyStatusText');
+      const banner = document.getElementById('noApiKeyBanner');
+
+      if (GEMINI_API_KEY && GEMINI_API_KEY.trim().length > 5) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        text.textContent = 'API Key Active';
+        banner.classList.add('hidden');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        text.textContent = 'Set API Key';
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function openKopiModal() {
+      document.getElementById('kopiModal').classList.remove('hidden');
+    }
+    function closeKopiModal() {
+      document.getElementById('kopiModal').classList.add('hidden');
+    }
+
+    function openApiKeyModal() {
+      document.getElementById('inputApiKey').value = GEMINI_API_KEY;
+      if (document.getElementById('selectGeminiModel')) {
+        document.getElementById('selectGeminiModel').value = GEMINI_MODEL;
+      }
+      document.getElementById('apiKeyModal').classList.remove('hidden');
+    }
+
+    function closeApiKeyModal() {
+      document.getElementById('apiKeyModal').classList.add('hidden');
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('inputApiKey').value.trim();
+      const modelVal = document.getElementById('selectGeminiModel')?.value || 'gemini-3.8-flash';
+      GEMINI_API_KEY = val;
+      GEMINI_MODEL = modelVal;
+      localStorage.setItem('VO_CLINIC_GEMINI_KEY', val);
+      localStorage.setItem('VO_CLINIC_GEMINI_MODEL', GEMINI_MODEL);
+      checkApiKeyUI();
+      closeApiKeyModal();
+      showToast(`Pengaturan disimpan! (Model: ${GEMINI_MODEL})`, true);
+    }
+
+    document.getElementById('btnOpenApiKeyModal').addEventListener('click', openApiKeyModal);
+
+    // --- Tab Switching ---
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const targetTab = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+        document.getElementById(targetTab).classList.remove('hidden');
+      });
+    });
+
+    // --- Sliders text update ---
+    document.getElementById('studioSpeedRange').addEventListener('input', (e) => {
+      const val = e.target.value;
+      const speed = (val / 100).toFixed(2);
+      document.getElementById('speedValText').textContent = `${speed}x`;
+    });
+
+    document.getElementById('studioPitchRange').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value);
+      const text = val > 0 ? `+${val}st` : `${val}st`;
+      document.getElementById('pitchValText').textContent = val === 0 ? 'Natural (0st)' : text;
+    });
+
+    document.getElementById('studioTextInput').addEventListener('input', updateStudioCharCount);
+
+    // Sample VO insert
+    document.getElementById('btnInsertSampleVO').addEventListener('click', () => {
+      document.getElementById('studioTextInput').value = 
+`Pernah nggak sih... baru jam dua siang, tapi rasanya otak tuh udah nggak bisa diajak kompromi lagi? 
+
+Nah... jujur ya, gue juga sering banget ngerasain itu. Makanya sekarang gue selalu sedia Kopi X. Rasanya tuh PAS, nggak bikin deg-degan... tapi langsung bikin lo FOKUS lagi. Cobain deh sekali, lo bakal ngerasa bedanya.`;
+      updateStudioCharCount();
+      showToast('Contoh naskah humanis dimasukkan!');
+    });
+
+    // ========================================================
+    // PCM 16-BIT 24kHz to WAV BLOB CONVERTER
+    // ========================================================
+    function base64ToArrayBuffer(base64) {
+      const binaryString = window.atob(base64);
+      const len = binaryString.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function pcmToWav(pcmBuffer, sampleRate = 24000) {
+      const pcm16 = new Int16Array(pcmBuffer);
+      const header = new ArrayBuffer(44);
+      const view = new DataView(header);
+
+      const writeString = (view, offset, string) => {
+        for (let i = 0; i < string.length; i++) {
+          view.setUint8(offset + i, string.charCodeAt(i));
+        }
+      };
+
+      writeString(view, 0, 'RIFF');
+      view.setUint32(4, 36 + pcm16.byteLength, true);
+      writeString(view, 8, 'WAVE');
+      writeString(view, 12, 'fmt ');
+      view.setUint32(16, 16, true); // Subchunk1Size (16 for PCM)
+      view.setUint16(20, 1, true);  // AudioFormat (1 for PCM)
+      view.setUint16(22, 1, true);  // NumChannels (1 mono)
+      view.setUint32(24, sampleRate, true); // SampleRate
+      view.setUint32(28, sampleRate * 2, true); // ByteRate (SampleRate * NumChannels * BitsPerSample/8)
+      view.setUint16(32, 2, true);  // BlockAlign
+      view.setUint16(34, 16, true); // BitsPerSample
+      writeString(view, 36, 'data');
+      view.setUint32(40, pcm16.byteLength, true);
+
+      return new Blob([header, pcm16], { type: 'audio/wav' });
+    }
+
+    // ========================================================
+    // WAVEFORM VISUALIZER (Web Audio API)
+    // ========================================================
+    function setupWaveformVisualizer(audioElement) {
+      const canvas = document.getElementById('waveformCanvas');
+      const canvasCtx = canvas.getContext('2d');
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+
+      if (!analyserNode) {
+        const source = audioContext.createMediaElementSource(audioElement);
+        analyserNode = audioContext.createAnalyser();
+        analyserNode.fftSize = 256;
+        source.connect(analyserNode);
+        analyserNode.connect(audioContext.destination);
+      }
+
+      const bufferLength = analyserNode.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function draw() {
+        requestAnimationFrame(draw);
+        analyserNode.getByteFrequencyData(dataArray);
+
+        canvasCtx.fillStyle = '#090d16';
+        canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const barWidth = (canvas.width / bufferLength) * 2.2;
+        let barHeight;
+        let x = 0;
+
+        for (let i = 0; i < bufferLength; i++) {
+          barHeight = (dataArray[i] / 255) * canvas.height * 0.85;
+
+          // Gradient color: violet to emerald
+          const gradient = canvasCtx.createLinearGradient(0, canvas.height, 0, 0);
+          gradient.addColorStop(0, '#7c3aed');
+          gradient.addColorStop(0.7, '#8b5cf6');
+          gradient.addColorStop(1, '#10b981');
+
+          canvasCtx.fillStyle = gradient;
+          canvasCtx.fillRect(x, canvas.height - barHeight, barWidth - 1, barHeight);
+
+          x += barWidth;
+        }
+      }
+      draw();
+    }
+
+        // ========================================================
+    // GEMINI TTS AUDIO ENGINE (Multi-Model Resilient Fetcher)
+    // ========================================================
+    async function requestGeminiAudio(prompt, voice) {
+      if (!GEMINI_API_KEY) {
+        throw new Error('API Key belum diisi. Silakan pasang di menu Set API Key.');
+      }
+
+      // Priority list of Gemini TTS models:
+      // gemini-2.5-flash-preview-tts is the proven TTS model from Google
+      const ttsCandidates = [
+        'gemini-2.5-flash-preview-tts',
+        'gemini-3.8-flash-tts',
+        'gemini-2.5-flash',
+        GEMINI_MODEL
+      ];
+
+      // Remove duplicates
+      const uniqueModels = [...new Set(ttsCandidates)];
+      let lastErr = null;
+
+      for (const model of uniqueModels) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+          const payload = {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: { voiceName: voice }
+                }
+              }
+            }
+          };
+
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            const msg = errData.error?.message || `HTTP ${response.status}`;
+            console.warn(`[VO Clinic TTS] Model ${model} returned error:`, msg);
+            lastErr = new Error(msg);
+            continue; // try next candidate model
+          }
+
+          const data = await response.json();
+          const parts = data.candidates?.[0]?.content?.parts || [];
+          
+          // Search across all parts for inlineData audio
+          const audioPart = parts.find(p => p.inlineData && p.inlineData.data);
+          if (audioPart && audioPart.inlineData?.data) {
+            console.log(`[VO Clinic TTS] Success using model: ${model}`);
+            return {
+              audioBase64: audioPart.inlineData.data,
+              mimeType: audioPart.inlineData.mimeType || 'audio/pcm;rate=24000',
+              modelUsed: model
+            };
+          } else {
+            console.warn(`[VO Clinic TTS] Model ${model} succeeded HTTP but returned no audio in parts:`, parts);
+          }
+        } catch (err) {
+          console.warn(`[VO Clinic TTS] Fetch exception for ${model}:`, err.message);
+          lastErr = err;
+        }
+      }
+
+      throw lastErr || new Error('Tidak ada data audio yang diterima dari model Gemini TTS.');
+    }
+
+    // ========================================================
+    // TAB 1: GENERATE STUDIO AUDIO (Gemini 3.8 Audio)
+    // ========================================================
+    document.getElementById('btnGenerateStudioAudio').addEventListener('click', async () => {
+      const text = document.getElementById('studioTextInput').value.trim();
+      const voice = document.getElementById('studioVoiceSelect').value;
+      const mood = document.getElementById('studioMoodSelect').value;
+      const speedVal = parseInt(document.getElementById('studioSpeedRange').value);
+      const pitchVal = parseInt(document.getElementById('studioPitchRange').value);
+
+      if (!GEMINI_API_KEY) {
+        openApiKeyModal();
+        showToast('Masukkan Gemini API Key terlebih dahulu!', false);
+        return;
+      }
+      if (!text) {
+        showToast('Masukkan naskah voice over terlebih dahulu!', false);
+        return;
+      }
+
+      const btn = document.getElementById('btnGenerateStudioAudio');
+      const overlay = document.getElementById('studioLoadingOverlay');
+      const badge = document.getElementById('studioAudioStatusBadge');
+      const player = document.getElementById('studioAudioPlayer');
+      const downloadBtn = document.getElementById('btnDownloadStudioWav');
+      const placeholder = document.getElementById('waveformPlaceholder');
+      const latencyText = document.getElementById('studioLatencyText');
+
+      btn.disabled = true;
+      overlay.classList.remove('hidden');
+      badge.textContent = 'Rendering...';
+      badge.className = 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-300 animate-pulse';
+
+      const startTime = performance.now();
+
+      // Build Audio Direction Prompt for Gemini 3.8
+      let moodInstruction = '';
+      if (mood === 'conversational') moodInstruction = 'Ucapkan dengan gaya santai, sangat manusiawi, akrab, dan mengalir seperti sedang mengobrol tatap muka: ';
+      else if (mood === 'storyteller') moodInstruction = 'Ucapkan dengan gaya mendongeng hangat, ritme mengayun lembut, dan penuh emosi: ';
+      else if (mood === 'energetic') moodInstruction = 'Ucapkan dengan penuh semangat, ceria, energik, dan antusias: ';
+      else if (mood === 'cinematic') moodInstruction = 'Ucapkan dengan nada sinematik, dramatis, mendalam, dan teatrikal: ';
+      else if (mood === 'whisper') moodInstruction = 'Ucapkan dengan intonasi setengah berbisik yang intim dan menenangkan: ';
+      else if (mood === 'authoritative') moodInstruction = 'Ucapkan dengan artikulasi tegas, jelas, profesional, dan berwibawa: ';
+
+      let tempoInstruction = '';
+      if (speedVal < 85) tempoInstruction = 'Bicara sedikit lebih santai dan perlahan. ';
+      else if (speedVal > 115) tempoInstruction = 'Bicara dengan tempo sedikit lebih cepat dan dinamis. ';
+
+      const finalPrompt = `${moodInstruction}${tempoInstruction}"${text}"`;
+
+      try {
+        const result = await requestGeminiAudio(finalPrompt, voice);
+        const audioBase64 = result.audioBase64;
+        const mimeType = result.mimeType;
+
+        const duration = ((performance.now() - startTime) / 1000).toFixed(2);
+        latencyText.textContent = `${duration}s (${result.modelUsed})`;
+
+        // Update specs box with model name
+        const specEl = document.getElementById('specModelText');
+        if (specEl) specEl.textContent = `Google Gemini (${result.modelUsed})`;
+
+        // Decode PCM and make WAV
+        const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)?.[1] || '24000', 10);
+        const pcmBuffer = base64ToArrayBuffer(audioBase64);
+        const wavBlob = pcmToWav(pcmBuffer, sampleRate);
+        const audioUrl = URL.createObjectURL(wavBlob);
+
+        player.src = audioUrl;
+        downloadBtn.href = audioUrl;
+        downloadBtn.classList.remove('pointer-events-none', 'opacity-50');
+        placeholder.classList.add('hidden');
+
+        badge.textContent = 'Render Sukses';
+        badge.className = 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400';
+
+        // Play audio & initialize waveform visualizer
+        setupWaveformVisualizer(player);
+        player.play().catch(() => {});
+        showToast('Voice over berhasil dirender!');
+
+      } catch (err) {
+        console.error('Audio Generation Error:', err);
+        badge.textContent = 'Gagal';
+        badge.className = 'text-[10px] font-medium px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400';
+        showToast(`Gagal: ${err.message}`, false);
+      } finally {
+        btn.disabled = false;
+        overlay.classList.add('hidden');
+      }
+    });
+
+    function copyStudioScript() {
+      const text = document.getElementById('studioTextInput').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+      showToast('Naskah studio disalin ke clipboard!');
+    }
+
+    // ========================================================
+    // TAB 2: SCRIPT HUMANIZER (AI Script Doctor)
+    // ========================================================
+    function loadSampleRawClinicText() {
+      document.getElementById('clinicRawInput').value = 
+`Kopi X adalah produk kopi instan yang diproduksi dengan biji kopi pilihan berkualitas tinggi. Mengandung kafein yang dapat meningkatkan konsentrasi dan stamina pekerja kantoran. Harga terjangkau dan mudah disajikan kapan saja dan di mana saja. Segera dapatkan di toko terdekat.`;
+      showToast('Contoh teks mentah dimasukkan!');
+    }
+
+    document.getElementById('btnHumanizeScript').addEventListener('click', async () => {
+      const rawText = document.getElementById('clinicRawInput').value.trim();
+      const tone = document.getElementById('clinicToneSelect').value;
+      const duration = document.getElementById('clinicDurationSelect').value;
+
+      if (!GEMINI_API_KEY) {
+        openApiKeyModal();
+        showToast('Masukkan Gemini API Key terlebih dahulu!', false);
+        return;
+      }
+      if (!rawText) {
+        showToast('Masukkan teks mentah terlebih dahulu!', false);
+        return;
+      }
+
+      const btn = document.getElementById('btnHumanizeScript');
+      const output = document.getElementById('clinicResultOutput');
+      btn.disabled = true;
+      btn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span>Menganalisis & Menulis Ulang...</span>`;
+
+      let toneDesc = 'Gaya kasual santai ala kreator TikTok/Reels, relatable, bahasa ngobrol anak muda Indonesia.';
+      if (tone === 'storyteller') toneDesc = 'Gaya storytelling emosional, kalimat berirama, hangat, mengikat rasa penasaran penonton.';
+      if (tone === 'podcast') toneDesc = 'Gaya obrolan podcast deep talk santai, reflektif, seperti teman curhat di malam hari.';
+      if (tone === 'soft_selling') toneDesc = 'Gaya soft selling solutif, menjelaskan masalah audiens lalu menawarkan jalan keluar tanpa terkesan memaksa.';
+      if (tone === 'cinematic') toneDesc = 'Gaya narasi trailer sinematik menohok, kalimat pendek bertenaga, dramatis.';
+
+      const prompt = `Kamu adalah Voice Over Director & Master Scriptwriter kelas dunia.
+Tugasmu: Ambil teks mentah berikut dan ubah menjadi Naskah Voice Over Bahasa Indonesia yang 100% HUMANIS, organik, dan mengalir seperti orang asli yang sedang berbicara langsung di depan mikrofon.
+
+Instruksi Penulisan Naskah Audio:
+1. Pacing & Audio-Directed Punctuation:
+   - Gunakan titik tiga (...) untuk jeda napas santai (0.3 - 0.5 detik).
+   - Gunakan em dash (—) untuk perubahan mendadak dalam nada suara/tempo.
+   - Gunakan huruf KAPITAL hanya pada 1-2 kata kunci untuk penekanan emosional (stressing).
+2. Gaya Bahasa: ${toneDesc}
+3. Durasi / Panjang: Target naskah ${duration === 'short' ? 'sekitar 30 detik (50-70 kata)' : duration === 'punchy' ? 'sekitar 10 detik (15-25 kata)' : 'sekitar 60 detik (100-140 kata)'}.
+4. Format Output: Hanya berikan teks naskah voice over final yang siap dibaca oleh aktor/TTS. Jangan tambahkan embel-embel seperti "VO:", "SFX:", "[Musik]", atau penjelasan apa pun.
+
+Teks Mentah:
+"""
+${rawText}
+"""`;
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        });
+
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.error?.message || `HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        const script = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!script) throw new Error('Tidak ada respon teks dari model.');
+
+        output.value = script.trim();
+        showToast('Naskah berhasil di-humanize!');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal: ${err.message}`, false);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>Humanize Naskah Sekarang</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    function copyClinicResult() {
+      const text = document.getElementById('clinicResultOutput').value;
+      if (!text) return;
+      navigator.clipboard.writeText(text);
+      showToast('Naskah humanis disalin!');
+    }
+
+    document.getElementById('btnSendClinicToStudio').addEventListener('click', () => {
+      const text = document.getElementById('clinicResultOutput').value.trim();
+      if (!text) {
+        showToast('Belum ada naskah yang dihasilkan!', false);
+        return;
+      }
+      document.getElementById('studioTextInput').value = text;
+      updateStudioCharCount();
+      
+      // Switch to Studio tab
+      document.querySelector('[data-tab="tab-studio"]').click();
+      showToast('Naskah dipindahkan ke Studio VO!');
+    });
+
+    // ========================================================
+    // TAB 3: DIALOG LAB (2 Speakers Conversation)
+    // ========================================================
+    const dialogLines = [
+      { speaker: 'A', text: "Bro, lo masih pake cara lama ya buat bikin konten voice over?" },
+      { speaker: 'B', text: "Iya nih... suara AI biasa tuh kaku banget, kayak robot korporat." },
+      { speaker: 'A', text: "Makanya cobain VO Clinic. Dengerin deh... intonasinya udah persis kayak manusia beneran." },
+      { speaker: 'B', text: "Wah gila... jeda napasnya dapet banget! Fix langsung ganti sekarang juga." }
+    ];
+
+    function renderDialogLines() {
+      const container = document.getElementById('dialogLinesContainer');
+      container.innerHTML = '';
+
+      dialogLines.forEach((item, index) => {
+        const isA = item.speaker === 'A';
+        const nameA = document.getElementById('speakerAName').value || 'Speaker A';
+        const nameB = document.getElementById('speakerBName').value || 'Speaker B';
+        const speakerName = isA ? nameA : nameB;
+
+        const row = document.createElement('div');
+        row.className = `p-3.5 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center gap-3 transition-colors ${isA ? 'bg-studio-950/80 border-brand-500/20' : 'bg-studio-950/80 border-emerald-500/20'}`;
+        
+        row.innerHTML = `
+          <div class="flex items-center space-x-2 shrink-0">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${isA ? 'bg-brand-500 text-white' : 'bg-emerald-500 text-slate-950'}">${item.speaker}</span>
+            <span class="text-xs font-semibold text-slate-300 w-20 truncate">${speakerName}</span>
+          </div>
+
+          <input type="text" value="${item.text.replace(/"/g, '&quot;')}" onchange="updateDialogText(${index}, this.value)" class="flex-1 w-full bg-studio-900 border border-studio-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-brand-500">
+
+          <div class="flex items-center space-x-1 self-end sm:self-auto">
+            <button type="button" onclick="toggleSpeaker(${index})" class="px-2 py-1 rounded bg-studio-800 hover:bg-studio-700 text-slate-400 hover:text-slate-200 text-[11px] font-mono transition-colors" title="Ganti Pembicara">Ganti Spk</button>
+            <button type="button" onclick="deleteDialogLine(${index})" class="p-1 rounded text-slate-500 hover:text-rose-400 transition-colors" title="Hapus Baris">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function addDialogLineItem() {
+      const lastSpeaker = dialogLines.length > 0 ? dialogLines[dialogLines.length - 1].speaker : 'B';
+      const nextSpeaker = lastSpeaker === 'A' ? 'B' : 'A';
+      dialogLines.push({ speaker: nextSpeaker, text: 'Tulis kalimat dialog di sini...' });
+      renderDialogLines();
+    }
+
+    function deleteDialogLine(index) {
+      if (dialogLines.length <= 1) {
+        showToast('Minimal harus ada 1 baris dialog.', false);
+        return;
+      }
+      dialogLines.splice(index, 1);
+      renderDialogLines();
+    }
+
+    function toggleSpeaker(index) {
+      dialogLines[index].speaker = dialogLines[index].speaker === 'A' ? 'B' : 'A';
+      renderDialogLines();
+    }
+
+    function updateDialogText(index, val) {
+      dialogLines[index].text = val;
+    }
+
+    async function generateRandomDialogIdea() {
+      if (!GEMINI_API_KEY) {
+        openApiKeyModal();
+        return;
+      }
+      showToast('Membuat ide dialog ajaib...', true);
+
+      const prompt = `Berikan satu ide dialog santai 4 baris antara dua orang Indonesia yang membicarakan solusi praktis (misal: kopi, aplikasi, produktivitas, atau belanja hemat).
+Format JSON saja tanpa markdown:
+[
+  {"speaker": "A", "text": "kalimat speaker a"},
+  {"speaker": "B", "text": "kalimat speaker b"},
+  {"speaker": "A", "text": "kalimat speaker a lagi"},
+  {"speaker": "B", "text": "kalimat penutup"}
+]`;
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await response.json();
+        let raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        raw = raw.replace(/```json/g, '').replace(/```/g, '').trim();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          dialogLines.length = 0;
+          parsed.forEach(p => dialogLines.push(p));
+          renderDialogLines();
+          showToast('Ide dialog berhasil dibuat!');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal membuat ide dialog otomatis.', false);
+      }
+    }
+
+    // Merged Dialog Audio Generator
+    document.getElementById('btnRenderFullDialog').addEventListener('click', async () => {
+      if (!GEMINI_API_KEY) {
+        openApiKeyModal();
+        return;
+      }
+      const voiceA = document.getElementById('speakerAVoice').value;
+      const voiceB = document.getElementById('speakerBVoice').value;
+      const btn = document.getElementById('btnRenderFullDialog');
+
+      btn.disabled = true;
+      btn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span>Rendering baris dialog satu per satu...</span>`;
+
+      try {
+        const pcmBuffers = [];
+
+        for (let i = 0; i < dialogLines.length; i++) {
+          const item = dialogLines[i];
+          const voice = item.speaker === 'A' ? voiceA : voiceB;
+          const prompt = `Ucapkan dialog percakapan berikut dengan santai dan alami: "${item.text}"`;
+
+          const result = await requestGeminiAudio(prompt, voice);
+          if (result && result.audioBase64) {
+            pcmBuffers.push(base64ToArrayBuffer(result.audioBase64));
+          }
+        }
+
+        // Merge all PCM buffers with small pause (0.2s silence)
+        const sampleRate = 24000;
+        const silenceSamples = Math.floor(sampleRate * 0.25);
+        let totalSamples = 0;
+
+        pcmBuffers.forEach(buf => {
+          totalSamples += (buf.byteLength / 2) + silenceSamples;
+        });
+
+        const mergedPcm = new Int16Array(totalSamples);
+        let offset = 0;
+
+        pcmBuffers.forEach(buf => {
+          const arr16 = new Int16Array(buf);
+          mergedPcm.set(arr16, offset);
+          offset += arr16.length + silenceSamples; // auto includes silence
+        });
+
+        const mergedWavBlob = pcmToWav(mergedPcm.buffer, sampleRate);
+        const mergedUrl = URL.createObjectURL(mergedWavBlob);
+
+        const playerBox = document.getElementById('dialogPlayerBox');
+        const audio = document.getElementById('dialogMasterAudio');
+        const dlLink = document.getElementById('dialogDownloadLink');
+
+        audio.src = mergedUrl;
+        dlLink.href = mergedUrl;
+        playerBox.classList.remove('hidden');
+        audio.play().catch(() => {});
+
+        showToast('Seluruh dialog berhasil digabungkan!');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal merender dialog: ${err.message}`, false);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>Render & Gabungkan Seluruh Dialog Jadi 1 Audio</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    // ========================================================
+    // TAB 4: VISUAL TO VO (Multimodal Image to Voice)
+    // ========================================================
+    const visualDropZone = document.getElementById('visualDropZone');
+    const visualFileInput = document.getElementById('visualFileInput');
+
+    visualDropZone.addEventListener('click', () => visualFileInput.click());
+    visualFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const fullBase64 = event.target.result;
+        visualBase64 = fullBase64.split(',')[1];
+        visualMimeType = file.type;
+
+        document.getElementById('visualPreviewImg').src = fullBase64;
+        document.getElementById('visualEmptyState').classList.add('hidden');
+        document.getElementById('visualPreviewState').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetVisualUpload(e) {
+      if (e) e.stopPropagation();
+      visualBase64 = null;
+      visualMimeType = null;
+      visualFileInput.value = '';
+      document.getElementById('visualPreviewState').classList.add('hidden');
+      document.getElementById('visualEmptyState').classList.remove('hidden');
+    }
+
+    document.getElementById('btnAnalyzeVisual').addEventListener('click', async () => {
+      if (!GEMINI_API_KEY) {
+        openApiKeyModal();
+        return;
+      }
+      if (!visualBase64) {
+        showToast('Pilih gambar produk terlebih dahulu!', false);
+        return;
+      }
+
+      const btn = document.getElementById('btnAnalyzeVisual');
+      btn.disabled = true;
+      btn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span>Menganalisis Visual dengan Gemini 3.8...</span>`;
+
+      const prompt = `Analisis gambar ini secara detail (produk, nuansa visual, warna, audiens target).
+Tuliskan satu naskah Voice Over iklan berdurasi 30 detik dalam Bahasa Indonesia yang:
+1. Sangat humanis, segar, dan meyakinkan.
+2. Menggunakan tanda baca audio: titik tiga (...) untuk jeda napas, em dash (—) untuk perubahan nada, dan huruf KAPITAL untuk kata kunci penekanan.
+3. Hanya berikan teks naskah jadi tanpa embel-embel SFX atau intro.`;
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+        const payload = {
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: visualMimeType, data: visualBase64 } }
+            ]
+          }]
+        };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        const script = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        document.getElementById('visualGeneratedScript').value = script.trim();
+        showToast('Naskah iklan dari gambar berhasil dibuat!');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal: ${err.message}`, false);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="scan" class="w-4 h-4"></i><span>Analisis Visual & Buat Naskah Iklan</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    function copyVisualScript() {
+      const val = document.getElementById('visualGeneratedScript').value;
+      if (!val) return;
+      navigator.clipboard.writeText(val);
+      showToast('Naskah visual disalin!');
+    }
+
+    document.getElementById('btnSendVisualToStudio').addEventListener('click', () => {
+      const val = document.getElementById('visualGeneratedScript').value.trim();
+      if (!val) {
+        showToast('Belum ada naskah hasil analisis!', false);
+        return;
+      }
+      document.getElementById('studioTextInput').value = val;
+      updateStudioCharCount();
+      document.querySelector('[data-tab="tab-studio"]').click();
+      showToast('Naskah dipindahkan ke Studio VO!');
+    });
+
+    // ========================================================
+    // TAB 5: AUDIO TO TEXT & REVAMP
+    // ========================================================
+    const audioDropZone = document.getElementById('audioDropZone');
+    const transcribeAudioInput = document.getElementById('transcribeAudioInput');
+
+    audioDropZone.addEventListener('click', () => transcribeAudioInput.click());
+    transcribeAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const fullBase64 = event.target.result;
+        transcribeAudioBase64 = fullBase64.split(',')[1];
+        transcribeAudioMimeType = file.type || 'audio/mp3';
+
+        document.getElementById('audioSelectedFileName').textContent = file.name;
+        document.getElementById('audioEmptyState').classList.add('hidden');
+        document.getElementById('audioFileInfoState').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetAudioUpload(e) {
+      if (e) e.stopPropagation();
+      transcribeAudioBase64 = null;
+      transcribeAudioMimeType = null;
+      transcribeAudioInput.value = '';
+      document.getElementById('audioFileInfoState').classList.add('hidden');
+      document.getElementById('audioEmptyState').classList.remove('hidden');
+    }
+
+    document.getElementById('btnTranscribeAudio').addEventListener('click', async () => {
+      if (!GEMINI_API_KEY) {
+        openApiKeyModal();
+        return;
+      }
+      if (!transcribeAudioBase64) {
+        showToast('Unggah file audio terlebih dahulu!', false);
+        return;
+      }
+
+      const btn = document.getElementById('btnTranscribeAudio');
+      btn.disabled = true;
+      btn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div><span>Mentranskripsikan Audio...</span>`;
+
+      const prompt = `Transkripsikan isi rekaman audio ini ke dalam teks Bahasa Indonesia secara akurat dan rapi. Hanya berikan hasil teks transkripsi saja.`;
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+        const payload = {
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType: transcribeAudioMimeType, data: transcribeAudioBase64 } }
+            ]
+          }]
+        };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        document.getElementById('transcriptionResultArea').value = text.trim();
+        showToast('Transkripsi audio selesai!');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal: ${err.message}`, false);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="file-text" class="w-4 h-4"></i><span>Transkripsikan Suara ke Teks</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    function copyTranscriptResult() {
+      const val = document.getElementById('transcriptionResultArea').value;
+      if (!val) return;
+      navigator.clipboard.writeText(val);
+      showToast('Transkripsi disalin!');
+    }
+
+    document.getElementById('btnSendTranscriptToClinic').addEventListener('click', () => {
+      const val = document.getElementById('transcriptionResultArea').value.trim();
+      if (!val) {
+        showToast('Belum ada teks transkripsi!', false);
+        return;
+      }
+      document.getElementById('clinicRawInput').value = val;
+      document.querySelector('[data-tab="tab-clinic"]').click();
+      showToast('Teks dipindahkan ke Script Humanizer!');
+    });
+
+    // --- Init App ---
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      checkApiKeyUI();
+      renderDialogLines();
+      updateStudioCharCount();
+    });
+  </script>
+</body>
+</html>
